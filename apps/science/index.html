@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<!--
+  출제용 과학 그림 그리기 — T.SideKick
+  Copyright (c) 2026 현석T
+  SPDX-License-Identifier: MIT
+-->
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>출제용 과학 그림 그리기 · T.SideKick</title>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/sidekick.css">
+<link rel="stylesheet" href="css/style.css">
+
+<meta name="description" content="시험지에 넣을 물리·화학·생명과학 그림을 수능 문제지 양식으로 그립니다. 도르래·빗면, 실험 장치·이온 모형, 염색체·신경·가계도·그래프를 완성된 예시에서 고르고 조건만 바꿔 한글·워드에 바로 붙여 넣습니다.">
+</head>
+<body>
+<header id="topbar">
+  <div class="brand">
+    <a class="sk-home" href="../../index.html" title="T.SideKick 처음 화면으로"><img class="sk-logo" src="../../assets/favicon.svg" alt=""><span class="sk-home-txt">T.SideKick</span></a><span class="sk-div"></span><span class="sk-mark science"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 20.500h19L21.500 9z"/><path d="M8.200 11.200l4.600-2.800 2.700 4.500-4.600 2.800z"/></svg></span><div class="bt"><b>출제용 과학 그림 그리기</b><span id="proj-name" title="이름 바꾸기는 ✎">과학 그림</span></div>
+    <button id="btn-rename" class="ib sm" title="이 그림 이름 바꾸기">✎</button>
+  </div>
+  <div class="grp">
+    <button class="ib" id="btn-new" title="예시 장면으로 새로 시작">📄 새로 만들기</button>
+    <button class="ib" id="btn-open" title="이 앱에서 저장한 PNG·SVG 그림을 열어 다시 고치기 (Ctrl+O)">📂 열기</button>
+    <button class="ib" id="btn-save" title="다시 고칠 수 있는 PNG 그림으로 저장 (Ctrl+S)">💾 저장</button>
+  </div>
+  <div class="grp">
+    <button class="ib" id="btn-undo" title="되돌리기 (Ctrl+Z)">↶ 되돌리기</button>
+    <button class="ib" id="btn-redo" title="다시 하기 (Ctrl+Y)">↷</button>
+  </div>
+  <div class="grp">
+    <button class="ib" id="btn-zout" title="축소">−</button><span id="zl" class="zl">100%</span><button class="ib" id="btn-zin" title="확대">+</button>
+    <button class="ib" id="btn-fit" title="그림 전체 보기">⤢</button>
+  </div>
+  <div class="grp">
+    <button class="ib toggle" id="btn-3d" title="탁자·수레·상자를 입체(사선 투영)로 그립니다. 운동은 그대로 면을 따라 움직입니다">🧊 입체로 보기</button>
+    <button class="ib toggle" id="btn-pair" title="그림 두 개를 (가)·(나)로 나란히 놓고 따로 고칩니다">(가)(나) 두 그림</button>
+    <button class="ib" id="btn-snapshot" title="지금 물체들의 자리를 남겨 둡니다. 그다음 물체를 끌어 옮기면 원래 자리가 점선으로 보입니다">👣 이동 전 위치 남기기</button>
+    <span id="snapbar" hidden><b>이동 전 위치</b><button class="ib" id="btn-ghost" title="원래 자리 점선을 보이거나 숨깁니다">점선 숨기기</button><button class="ib" id="btn-snapback" title="물체들을 이동 전 자리로 되돌립니다">↺ 되돌아가기</button><button class="ib" id="btn-snapdel" title="남겨 둔 자리를 지웁니다">✕ 지우기</button></span>
+  </div>
+  <div class="grp right">
+    <button class="ib primary" id="btn-copy" title="그림을 복사해서 한글·파워포인트에 붙여 넣기 (Ctrl+C)">📋 그림 복사</button>
+    <button class="ib primary" id="btn-export" title="PNG·SVG 로 저장하기">⬇ 그림 저장</button>
+    <button class="ib" id="btn-help" title="사용법">? 사용법</button>
+  </div>
+</header>
+<div id="main">
+  <aside id="palette"></aside>
+  <div id="stage">
+    <svg id="cv" data-tool="select"><defs></defs><g id="view"><g id="grid"></g><g id="other"></g><g id="content"></g><g id="caps"></g><g id="over"></g></g></svg>
+    <div id="hint"></div>
+  </div>
+  <aside id="panel"></aside>
+</div>
+<footer id="status"><span id="coord"></span><span class="sp"></span><span>휠: 확대·축소 · 빈 곳 끌기: 화면 이동 · Delete: 지우기 · Ctrl+D: 복제 · Ctrl+Z: 되돌리기</span></footer>
+<svg id="measure" width="0" height="0" style="position:absolute;left:-9999px;top:0"></svg>
+<input type="file" id="file-open" accept=".png,.svg,image/png,image/svg+xml,.json,application/json" hidden>
+
+<dialog id="dlg-gallery">
+  <form method="dialog" class="dlg">
+    <h3>무엇을 그릴까요?</h3>
+    <p class="sub">비슷한 그림을 고른 뒤 고치면 가장 빠릅니다.</p>
+    <div class="gbar"><div class="gtabs"></div><div class="gchips"></div></div><div class="gal"></div>
+    <div class="dlg-btns"><button class="ib close">닫기</button></div>
+  </form>
+</dialog>
+
+<dialog id="dlg-export">
+  <form method="dialog" class="dlg narrow">
+    <h3>그림 저장 · 내보내기</h3>
+    <div class="exrow"><label>그림 배율</label><select id="ex-scale"><option value="0.75">작게 (0.75배)</option><option value="1">보통 (1배)</option><option value="1.25">크게 (1.25배)</option><option value="1.5">더 크게 (1.5배)</option></select></div>
+    <p id="ex-size" class="muted"></p>
+    <div class="exrow"><label>PNG 해상도</label><select id="ex-dpi"><option value="150">150 dpi</option><option value="300" selected>300 dpi (권장)</option><option value="600">600 dpi</option></select></div>
+    <p class="hint">PNG·SVG 모두 그림 안에 편집 정보가 들어 있어 <b>📂 열기</b>로 다시 고칠 수 있습니다. SVG 는 확대해도 깨지지 않고 실제 크기(mm)로 저장됩니다.</p>
+    <div class="dlg-btns">
+      <button class="ib" id="ex-copy">📋 클립보드에 복사</button>
+      <button class="ib primary" id="ex-png">PNG 저장</button>
+      <button class="ib primary" id="ex-svg">SVG 저장</button>
+      <button class="ib close">닫기</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="dlg-help">
+  <form method="dialog" class="dlg">
+    <h3>사용법</h3>
+    <div class="help">
+      <section>
+        <h4>처음이라면</h4>
+        <p>왼쪽 위에서 <b>물리</b>·<b>화학</b>·<b>생명과학</b>을 고르고, <b>그림으로 보고 고르기</b>에서 비슷한 그림을 골라 고치세요. 그림 속 무엇이든 클릭하면 오른쪽에 설정이 나옵니다. <b>글자는 끌어서</b> 옮길 수 있습니다.</p>
+        <h4>물리</h4>
+        <ul>
+          <li><b>물체</b>를 면 위에 클릭하면 올라가고, <b>도르래</b>를 모서리·빗면 끝·천장 가까이 클릭하면 알맞은 받침으로 고정됩니다.</li>
+          <li><b>줄 연결</b>: 물체 → 지나갈 도르래들 → 끝 물체. 물체를 끌면 줄로 이어진 물체가 함께 움직입니다. 줄 길이를 바꾸려면 <b>Alt</b>를 누른 채 끕니다.</li>
+          <li><b>자유 경로</b>: 점을 차례로 클릭하고 더블클릭으로 끝냅니다. 높이가 같은 두 점은 평평하고 다르면 곡면이 됩니다. 마찰 구간·기준점·물체를 그대로 올릴 수 있습니다.</li>
+          <li><b>이동 전 위치 남기기</b> → 물체 끌기: 원래 자리가 점선으로 남습니다.</li>
+          <li><b>포물선</b>은 던지는 곳에서 도착하는 곳까지 끌고, 화살표 끝 손잡이로 각도를 바꿉니다. 궤적·궤도 위에 공을 놓으면 따라 움직입니다.</li>
+        </ul>
+      </section>
+      <section>
+        <h4>화학</h4>
+        <ul>
+          <li><b>용기</b>의 수면, <b>실린더</b>의 피스톤은 네모 손잡이를 끌어 옮깁니다. 이온·입자는 오른쪽에서 종류와 수를 정하고, 하나씩 끌 수도 있습니다.</li>
+          <li><b>실험 장치</b>: 예시에서 장치를 고르거나 <b>유리 기구·실험 도구·관</b>을 하나씩 놓아 맞춥니다. 용기의 <b>그리는 방식</b>에서 입체(실험 장치용)와 평면(이온·입자 모형용)을 바꿉니다.</li>
+          <li><b>스탠드</b>는 네모 손잡이로 집게 높이와 길이를, <b>유리관</b>은 꺾이는 점을 끌어 맞춥니다. 고무관 이음·마개·기포·고체 가루는 오른쪽에서 켭니다.</li>
+          <li><b>콕 달린 관</b>의 끝을 용기 벽에 대면 이어집니다.</li>
+          <li><b>분자</b>는 하나를 만들어 구조식·전자점식·결합 모형·공 모형으로 바꿔 볼 수 있습니다.</li>
+          <li>화학식은 <code>H2O</code>, <code>Cu^2+(aq)</code>, <code>Na+</code>처럼 쓰면 첨자와 기울임이 저절로 맞춰집니다.</li>
+        </ul>
+        <h4>생명과학</h4>
+        <ul>
+          <li><b>염색체·사람·곡선·뉴런·상자</b>처럼 그림 속 부분을 클릭하면 그 부분만 고칩니다. 바탕을 끌거나 <b>Alt</b>를 누르고 끌면 통째로 움직입니다.</li>
+          <li><b>세포와 염색체</b>: 분열 단계를 고르면 배치가 저절로 되고, 방추사는 염색체를 따라옵니다. 염색체를 클릭해 유전자 기호·교차를 넣습니다.</li>
+          <li><b>가계도</b>: 사람을 클릭하고 ＋배우자·＋아들·＋딸을 누릅니다. 번호와 범례는 저절로 바뀝니다.</li>
+          <li><b>그래프</b>: 곡선을 클릭하면 나오는 점을 끌어 모양을 바꿉니다. 눈금은 <code>2.5=t1</code>처럼 쓰면 숫자 대신 기호가 나옵니다.</li>
+          <li>글자: <code>t1</code> → <i>t</i>₁, <code>CO2</code>, <code>Na+</code>, <code>H*</code>는 저절로 바뀝니다.</li>
+        </ul>
+        <h4>(가)·(나)</h4>
+        <p><b>(가)(나) 두 그림</b>을 누르면 지금 그림이 복사되어 나란히 놓입니다. 고칠 쪽을 클릭해서 따로 고치면 한 장으로 저장됩니다.</p>
+        <h4>글자와 단축키</h4>
+        <p><code>v_0</code> → v₀, <code>m/s^2</code> → m/s². 똑바로 세울 글자 앞에는 <code>\</code>를 붙입니다.<br>V 선택 · B 물체 · P 도르래 · L 줄 · R 경로 · F 화살표 · D 간격 · T 글자 · Shift+클릭(또는 Shift+끌기) 여러 개 고르기 · Ctrl+Z 되돌리기 · Ctrl+D 복제 · Delete 지우기</p>
+      </section>
+    </div>
+    <div class="dlg-btns"><span class="credit">출제용 과학 그림 그리기 · 모든 작업은 이 브라우저 안에서만 처리되며 서버로 전송되지 않습니다 · 제작 현석T · T.SideKick · MIT License</span><button class="ib close">닫기</button></div>
+  </form>
+</dialog>
+<div id="toast"></div>
+<script src="app.js"></script>
+<script>document['addEventListener']('DOMContentLoaded',()=>{IO['bindExport'](),App['init']();});</script>
+</body>
+</html>

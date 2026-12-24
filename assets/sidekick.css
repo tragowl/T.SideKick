@@ -1,0 +1,91 @@
+/* =========================================================
+   T.SideKick 공통 디자인 시스템
+   - 모든 페이지(메인·각 앱)가 함께 쓰는 색·글꼴·상단 홈 버튼
+   - 앱 고유 스타일과 부딪히지 않도록 클래스는 모두 sk- 로 시작
+   (c) 2026 현석T · MIT License
+   ========================================================= */
+/* ---------- 글꼴: Pretendard (SIL OFL 1.1) — 사이트 안에 포함, 외부 서버에서 받지 않음 ---------- */
+@font-face{font-family:"Pretendard";font-weight:45 920;font-style:normal;font-display:swap;src:url("fonts/PretendardVariable.woff2") format("woff2-variations"),url("fonts/PretendardVariable.woff2") format("woff2")}
+@font-face{font-family:"Pretendard Variable";font-weight:45 920;font-style:normal;font-display:swap;src:url("fonts/PretendardVariable.woff2") format("woff2-variations"),url("fonts/PretendardVariable.woff2") format("woff2")}
+
+:root{
+  /* 브랜드 */
+  --sk-navy:#14233a;      /* 로고·제목 */
+  --sk-spark:#e5553f;     /* 로고의 점, 강조 포인트 */
+  --sk-accent:#1f5fd6;    /* 주요 버튼·선택 상태 (모든 앱 공통 파랑) */
+  --sk-accent-hover:#184eb3;
+  --sk-accent-soft:#e7effc;
+  /* 바탕·글자 */
+  --sk-bg:#eef1f5;
+  --sk-panel:#ffffff;
+  --sk-line:#dbe0e7;
+  --sk-ink:#1c2633;
+  --sk-muted:#677384;
+  /* 앱별 상징색 */
+  --sk-c-graph:#1f5fd6;
+  --sk-c-circuit:#0e8a6c;
+  --sk-c-equation:#6a4fd0;
+  --sk-c-science:#d9590f;
+  --sk-c-solid:#c2307a;
+  --sk-radius:12px;
+  --sk-font:"Pretendard","Pretendard Variable","Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif;
+}
+
+/* ---------- 상단 바 공통: 홈 버튼 + 앱 표식 ---------- */
+.sk-home{display:inline-flex;align-items:center;gap:7px;text-decoration:none;color:var(--sk-navy);font:700 13px/1 var(--sk-font);letter-spacing:-.2px;padding:5px 9px 5px 5px;border-radius:9px;white-space:nowrap;flex:none}
+.sk-home:hover{background:#eef1f6}
+.sk-home .sk-logo{width:26px;height:26px;flex:none;display:block}
+.sk-home small{font-weight:500;color:var(--sk-muted);font-size:11.5px}
+.sk-div{width:1px;height:24px;background:var(--sk-line);flex:none;margin:0 4px}
+.sk-mark{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;color:#fff;flex:none}
+.sk-mark svg{width:17px;height:17px}
+.sk-mark.graph{background:var(--sk-c-graph)}
+.sk-mark.circuit{background:var(--sk-c-circuit)}
+.sk-mark.equation{background:var(--sk-c-equation)}
+.sk-mark.science{background:var(--sk-c-science)}
+.sk-mark.solid{background:var(--sk-c-solid)}
+@media (max-width:1280px){.sk-home .sk-home-txt{display:none}.sk-topbar .sk-home .sk-home-txt{display:inline}}
+@media print{.sk-home,.sk-div{display:none!important}}
+
+/* =========================================================
+   안내 페이지용 구성 요소 (메인·앱 소개·준비 중·404)
+   ========================================================= */
+.sk-page{margin:0;background:var(--sk-bg);color:var(--sk-ink);font:15px/1.65 var(--sk-font);-webkit-font-smoothing:antialiased;word-break:keep-all}
+.sk-page *{box-sizing:border-box}
+.sk-page a{color:inherit}
+.sk-wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+
+/* 상단 바 */
+.sk-topbar{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.92);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--sk-line)}
+.sk-topbar .sk-wrap{display:flex;align-items:center;gap:10px;height:60px}
+.sk-topbar .sk-home{font-size:16px;padding:6px 10px 6px 4px}
+.sk-topbar .sk-home .sk-logo{width:30px;height:30px}
+.sk-crumb{display:flex;align-items:center;gap:8px;font-weight:600;font-size:14.5px;min-width:0}
+.sk-crumb span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sk-nav{margin-left:auto;display:flex;gap:2px}
+.sk-nav a{text-decoration:none;color:#3b4656;font-size:14px;padding:7px 12px;border-radius:8px;white-space:nowrap}
+.sk-nav a:hover{background:#eef1f6;color:var(--sk-ink)}
+@media (max-width:720px){.sk-nav a.sk-hide-m{display:none}}
+
+/* 버튼 */
+.sk-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;text-decoration:none;border:1px solid #c9d1dc;background:#fff;color:var(--sk-ink);font:600 14px/1 var(--sk-font);padding:11px 16px;border-radius:10px;cursor:pointer;white-space:nowrap;transition:background .15s,border-color .15s,transform .15s}
+.sk-btn:hover{background:#f3f6fa;border-color:#b6c0cd}
+.sk-btn.primary{background:var(--sk-accent);border-color:var(--sk-accent);color:#fff}
+.sk-btn.primary:hover{background:var(--sk-accent-hover);border-color:var(--sk-accent-hover)}
+.sk-btn.dark{background:var(--sk-navy);border-color:var(--sk-navy);color:#fff}
+.sk-btn.dark:hover{background:#0c1727}
+.sk-btn.sm{font-size:13px;padding:8px 12px;border-radius:8px}
+.sk-btn[aria-disabled="true"]{opacity:.5;pointer-events:none}
+.sk-btn svg{width:16px;height:16px;flex:none}
+
+/* 꼬리말 */
+.sk-footer{border-top:1px solid var(--sk-line);background:#fff;color:var(--sk-muted);font-size:13.5px}
+.sk-footer .sk-wrap{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;justify-content:space-between;padding-top:22px;padding-bottom:26px}
+.sk-footer b{color:var(--sk-ink)}
+.sk-footer a{color:var(--sk-accent);text-decoration:none}
+.sk-footer a:hover{text-decoration:underline}
+
+/* 작은 표식 */
+.sk-chip{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;background:#fff;border:1px solid var(--sk-line);color:#435064;white-space:nowrap}
+.sk-chip.soon{background:#f1edfd;border-color:#dcd3fa;color:#5a40bf}
+.sk-chip.ready{background:#e8f6f0;border-color:#c5e7d8;color:#0e7a5c}

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<!--
+  출제용 입체도형 그리기 — T.SideKick
+  Copyright (c) 2026 현석T
+  SPDX-License-Identifier: MIT
+-->
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>출제용 입체도형 그리기 · T.SideKick</title>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/sidekick.css">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/solid.css">
+
+<meta name="description" content="수능형 공간도형 문제에 넣을 입체도형을 돌려 보며 그립니다. 가려지는 선은 저절로 점선이 되고, 수선의 발·단면·정사영을 클릭 몇 번으로 만들어 한글·워드에 바로 붙여 넣습니다.">
+</head>
+<body>
+<header id="topbar">
+  <div class="brand"><a class="sk-home" href="../../index.html" title="T.SideKick 처음 화면으로"><img class="sk-logo" src="../../assets/favicon.svg" alt=""><span class="sk-home-txt">T.SideKick</span></a><span class="sk-div"></span><span class="sk-mark solid"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15.500L12.500 3l8.500 12-9.500 6zM12.500 3l-1 18"/><path d="M3 15.500l18-.5" stroke-width="1.400" stroke-dasharray="1.400 2.600"/></svg></span><div class="bt"><b>출제용 입체도형 그리기</b><span id="proj-name">새 그림</span></div><button id="btn-rename" class="ib sm" title="이 그림 이름 바꾸기">✎</button></div>
+  <div class="tb">
+    <button class="ib" id="btn-new" title="새 그림 만들기 (입체·수능형 장면 고르기)">📄 새로 만들기</button>
+    <button class="ib" id="btn-open" title="이 앱에서 저장한 PNG·SVG 그림을 열어 다시 고치기 (Ctrl+O)">📂 열기</button>
+    <button class="ib" id="btn-save" title="다시 고칠 수 있는 PNG 그림으로 저장 (Ctrl+S)">💾 저장</button>
+    <div class="menu" id="m-recent"><button class="ib" title="최근 작업">🕘 최근 ▾</button><div class="drop" id="menu-recent"></div></div>
+    <span class="sep"></span>
+    <button class="ib" id="btn-undo" title="되돌리기 (Ctrl+Z)">↶ 되돌리기</button>
+    <button class="ib" id="btn-redo" title="다시 하기 (Ctrl+Y)">↷</button>
+    <span class="sep"></span>
+    <button class="ib" id="btn-zout" title="작게 보기">－</button><span id="zoom-label" class="zl">100%</span><button class="ib" id="btn-zin" title="크게 보기">＋</button>
+    <button class="ib" id="btn-fit" title="화면에 맞추기">⤢</button>
+    <span class="sep"></span>
+    <button class="ib" id="btn-settings" title="보는 방향·크기·글자·선 설정">⚙ 그림 설정</button>
+    <span class="grow"></span>
+    <button class="ib primary" id="btn-copy" title="그림을 복사 → 한글·워드·PPT 에서 Ctrl+V (Ctrl+C)">📋 그림 복사</button>
+    <button class="ib primary" id="btn-export" title="그림 파일(SVG·PNG)로 저장">⬇ 그림 저장</button>
+    <button class="ib" id="btn-help" title="사용법">？ 사용법</button>
+  </div>
+</header>
+
+<main id="main">
+  <aside id="left">
+    <div id="tools"></div>
+    <details class="tgroup" open><summary>그림 속 객체 목록</summary><div id="obj-list"></div></details>
+  </aside>
+  <section id="center">
+    <div id="tool-hint"></div>
+    <div id="canvas-wrap">
+      <svg id="canvas" xmlns="http://www.w3.org/2000/svg"></svg>
+      <div id="tip"></div>
+      <div id="quickbar"></div>
+      <div id="viewbar">
+        <div class="seg" id="viewseg"><button class="segb" data-v="ortho" title="마우스로 돌려 보는 보기">회전 보기</button><button class="segb" data-v="oblique" title="앞면을 반듯하게 그리는 교과서식 겨냥도">겨냥도</button></div>
+        <button class="ib" id="btn-left" title="왼쪽으로 90° 돌리기">⟲ 90°</button><button class="ib" id="btn-right" title="오른쪽으로 90° 돌리기">90° ⟳</button>
+        <button class="ib" id="btn-best" title="점과 선이 가장 덜 겹치는 방향을 찾아 줍니다">✨ 잘 보이게</button>
+      </div>
+    </div>
+  </section>
+  <aside id="right"><div id="props"></div></aside>
+</main>
+<footer id="status"></footer>
+<input type="file" id="file-open" accept=".png,.svg,image/png,image/svg+xml,.json,application/json" hidden>
+
+<dialog id="dlg-export"><form method="dialog" class="dlg">
+  <h3>그림 저장</h3>
+  <div class="exp-prev"></div><div class="exp-info"></div>
+  <div class="exp-opts">
+    <label>배경 <select name="bg"><option value="white">흰색</option><option value="none">투명</option></select></label>
+    <label>여백(px) <input type="number" name="margin" min="0" max="40" value="2" style="width:60px"></label>
+    <label>PNG 해상도 <select name="dpi"><option value="150">150 dpi</option><option value="300" selected>300 dpi (인쇄)</option><option value="600">600 dpi (고해상도)</option></select></label>
+  </div>
+  <p class="hint">SVG 는 확대해도 깨지지 않는 벡터 그림이며 <b>실제 크기(mm)</b>로 저장됩니다.<br>저장한 그림 안에는 편집 정보가 함께 들어 있어, <b>📂 열기</b>로 불러오면 다시 돌리고 고칠 수 있습니다.</p>
+  <div class="dlg-btns"><button class="ib primary" id="exp-svg">SVG 저장</button><button class="ib primary" id="exp-png">PNG 저장</button><button class="ib close">닫기</button></div>
+</form></dialog>
+
+<dialog id="dlg-start"><div class="dlg start">
+  <div class="starthead"><div><h3>어떤 입체를 그릴까요?</h3><p class="hint">가까운 모양을 고르면 바로 시작합니다. 크기·이름·보는 방향은 고른 뒤에 바꿀 수 있어요.</p></div><button class="ib close" title="닫기">✕</button></div>
+  <div id="gallery"></div>
+</div></dialog>
+
+<dialog id="dlg-help"><form method="dialog" class="dlg help">
+  <h3>사용법</h3>
+  <div class="help-cols">
+    <section>
+      <h4>세 단계면 끝</h4>
+      <ol>
+        <li><b>📄 새로 만들기</b> → 입체나 비슷한 수능형 장면 고르기</li>
+        <li>빈 곳을 <b>끌어서 돌리고</b>, 왼쪽 도구로 점·선·면 넣기</li>
+        <li><b>📋 그림 복사</b> → 한글·워드에서 Ctrl+V</li>
+      </ol>
+      <h4>저절로 되는 것</h4>
+      <ul>
+        <li>가려지는 선은 <b>점선</b>, 보이는 선은 <b>실선</b>. 돌리면 바로 다시 계산합니다</li>
+        <li>점 이름은 선과 겹치지 않는 자리에 놓입니다 (끌어서 옮길 수도 있습니다)</li>
+        <li>입체 크기를 바꾸면 중점·수선의 발·단면·길이 숫자가 모두 따라 바뀝니다</li>
+        <li><b>✨ 잘 보이게</b>를 누르면 점과 선이 덜 겹치는 방향을 찾아 줍니다</li>
+      </ul>
+      <h4>특정 모서리만 바꾸기</h4>
+      <p>그 모서리를 클릭 → 위에 뜨는 막대에서 <b>자동 · 실선 · 점선 · 숨김</b></p>
+    </section>
+    <section>
+      <h4>자주 하는 일</h4>
+      <table class="syn">
+        <tr><td>수선 내리기</td><td><b>수선의 발</b> → 점 클릭 → 면(또는 모서리) 클릭. 수선과 직각 표시까지 생깁니다</td></tr>
+        <tr><td>세 점으로 자르기</td><td><b>단면 (세 점)</b> → 모서리 위 세 곳 클릭</td></tr>
+        <tr><td>구와 평면의 교원</td><td><b>자르기·교선</b> → 평면 클릭 → 구 클릭</td></tr>
+        <tr><td>정사영</td><td><b>정사영</b> → 삼각형 클릭 → 내릴 면 클릭</td></tr>
+        <tr><td>뒤에 있는 면 고르기</td><td>그 자리에서 <b>Tab</b> 을 누르면 겹친 면이 차례로 바뀝니다</td></tr>
+        <tr><td>답 확인</td><td>선·면·각을 클릭하면 오른쪽 <b>계산 값</b>에 길이·넓이·cos 값이 나옵니다</td></tr>
+      </table>
+      <h4>숫자와 글자 쓰는 법</h4>
+      <table class="syn">
+        <tr><td><code>2√3</code> <code>2루트3</code> <code>1/2</code></td><td>크기 칸에 그대로 써도 됩니다</td></tr>
+        <tr><td><code>P_1</code> <code>A'</code></td><td>P₁, A′</td></tr>
+        <tr><td><code>\theta</code> <code>\alpha</code></td><td>θ, α</td></tr>
+        <tr><td><code>\sqrt{3}</code> <code>\frac{a}{2}</code></td><td>근호, 분수</td></tr>
+      </table>
+      <h4>단축키 (몰라도 됩니다)</h4>
+      <p>V 선택 · P 점 · M 중점 · H 수선의 발 · L 선분 · G 다각형 · F 면 색칠 · S 단면 · D 길이 · A 각 · R 직각 · T 글자 · 방향키 돌리기 · Ctrl+C 그림 복사 · Ctrl+Z 되돌리기</p>
+    </section>
+  </div>
+  <div class="dlg-btns"><span class="credit">출제용 입체도형 그리기 · 모든 작업은 이 브라우저 안에서만 처리되며 서버로 전송되지 않습니다 · 제작 현석T · T.SideKick · MIT License</span><button class="ib close">닫기</button></div>
+</form></dialog>
+
+<script src="app.js"></script>
+</body>
+</html>

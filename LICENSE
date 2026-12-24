@@ -1,6 +1,6 @@
 MIT License
 
-Copyright (c) 2026 김현석
+Copyright (c) 2026 현석T (T.SideKick) <sis_re@naver.com>
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -19,3 +19,13 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+-------------------------------------------------------------------------------
+Third-party components (all bundled in this repository, no CDN)
+
+- MathJax 4.1.3 and MathJax fonts (apps/equation/vendor/mathjax*) — Apache License 2.0.
+  See apps/equation/vendor/mathjax/LICENSE.
+- MathLive 0.111.4 (apps/equation/vendor/mathlive) — MIT License.
+  See apps/equation/vendor/mathlive/LICENSE.txt.
+- Pretendard font (assets/fonts) — SIL Open Font License 1.1.
+  See assets/fonts/Pretendard-OFL.txt.

@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<!--
+  출제용 그래프 그리기 — T.SideKick
+  Copyright (c) 2026 현석T
+  SPDX-License-Identifier: MIT
+-->
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>출제용 그래프 그리기 · T.SideKick</title>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/sidekick.css">
+<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="시험지·수능형 문제에 넣을 수학·과학·사회 그래프를 고르고, 클릭하고, 복사하는 세 단계로 그립니다. 함수식·꺾은선·막대·원그래프부터 축까지 점선, 색칠 영역까지 시험지 관례대로 만들고 한글·워드에 바로 붙여 넣습니다.">
+</head>
+<body>
+<header id="topbar">
+  <div class="brand">
+    <a class="sk-home" href="../../index.html" title="T.SideKick 처음 화면으로"><img class="sk-logo" src="../../assets/favicon.svg" alt=""><span class="sk-home-txt">T.SideKick</span></a><span class="sk-div"></span><span class="sk-mark graph"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3v17h17"/><path d="M6.5 17C10 5 13.5 5 19 10"/></svg></span><div class="bt"><b>출제용 그래프 그리기</b><span id="proj-name" title="이름 바꾸기는 ✎">그래프</span></div>
+    <button id="btn-rename" class="ib sm" title="이 그래프 이름 바꾸기">✎</button>
+  </div>
+  <div class="tb">
+    <button class="ib" id="btn-new" title="새 그래프 만들기 (교과별 시작 모양·예제 고르기)">📄 새로 만들기</button>
+    <button class="ib" id="btn-open" title="이 앱에서 저장한 PNG·SVG 그림을 열어 다시 고치기 (Ctrl+O)">📂 열기</button>
+    <button class="ib" id="btn-save" title="다시 고칠 수 있는 PNG 그림으로 저장 (Ctrl+S)">💾 저장</button>
+    <div class="menu" id="m-recent"><button class="ib" title="최근 작업 · 자동 저장본 되살리기">🕘 최근 ▾</button><div class="drop" id="menu-recent"></div></div>
+    <span class="sep"></span>
+    <button class="ib" id="btn-undo" title="되돌리기 (Ctrl+Z)">↶ 되돌리기</button>
+    <button class="ib" id="btn-redo" title="다시 하기 (Ctrl+Y)">↷</button>
+    <span class="sep"></span>
+    <button class="ib" id="btn-zout" title="작게 보기 (Ctrl+-)">－</button>
+    <span id="zoom-label" class="zl">100%</span>
+    <button class="ib" id="btn-zin" title="크게 보기 (Ctrl++)">＋</button>
+    <button class="ib" id="btn-fit" title="화면에 맞추기 (Ctrl+0)">⤢</button>
+    <div class="snapbox" id="snapbox" title="점·선을 놓을 때 눈금 칸에 딱 맞춰 붙일지 정합니다.&#10;끄기: 마우스 위치 그대로(정교한 배치)&#10;단축키 S: 켜기/끄기 · Alt 를 누른 채 끌면 잠시 꺼짐">
+      <span class="snaplabel">📍 점 맞추기</span>
+      <div class="seg" id="snapseg"></div>
+    </div>
+    <span class="sep"></span>
+    <button class="ib" id="btn-settings" title="그래프 크기·축 설정 열기">⚙ 그래프 설정</button>
+    <span class="grow"></span>
+    <button class="ib primary" id="btn-copy" title="그림을 복사 → 한글·워드·PPT 에서 Ctrl+V">📋 그림 복사</button>
+    <button class="ib primary" id="btn-export" title="그림 파일(SVG·PNG)로 저장">⬇ 그림 저장</button>
+    <button class="ib" id="btn-help" title="사용법">？ 사용법</button>
+  </div>
+</header>
+
+<main id="main">
+  <aside id="left">
+    <div id="tools"></div>
+    <details class="tgroup" open>
+      <summary>그림 속 객체 목록</summary>
+      <div id="obj-list"></div>
+    </details>
+    <details class="tgroup">
+      <summary>내 라이브러리 (자주 쓰는 모양 보관)</summary>
+      <div class="libtop"><button class="mini" id="btn-lib-save">선택한 객체 저장</button></div>
+      <div id="lib-list"></div>
+    </details>
+  </aside>
+
+  <section id="center">
+    <div id="tool-hint"></div>
+    <div id="handle-legend"></div>
+    <div id="canvas-wrap">
+      <div id="canvas-holder">
+        <svg id="canvas" xmlns="http://www.w3.org/2000/svg"></svg>
+      </div>
+      <div id="quickbar"></div>
+    </div>
+  </section>
+
+  <aside id="right">
+    <div id="props"></div>
+  </aside>
+</main>
+
+<footer id="status"></footer>
+<input type="file" id="file-open" accept=".png,.svg,image/png,image/svg+xml,.json,application/json" hidden>
+
+<dialog id="dlg-export">
+  <form method="dialog" class="dlg">
+    <h3>그림 저장</h3>
+    <div class="exp-prev"></div>
+    <div class="exp-info"></div>
+    <div class="exp-opts">
+      <label>배경 <select name="bg"><option value="white">흰색</option><option value="none">투명</option></select></label>
+      <label><input type="checkbox" name="crop"> 내용에 맞춰 자르기</label>
+      <label>여백(px) <input type="number" name="margin" min="0" max="40" step="1" style="width:60px"></label>
+      <label>PNG 해상도 <select name="dpi"><option value="150">150 dpi</option><option value="300">300 dpi (인쇄)</option><option value="600">600 dpi (고해상도)</option></select></label>
+    </div>
+    <p class="hint">SVG 는 확대해도 깨지지 않는 벡터 그림이며 <b>실제 크기(mm)</b>로 저장됩니다. 한글(HWP)·워드에 넣을 때는 SVG 또는 300 dpi PNG 를 권장합니다.<br>저장한 SVG·PNG 안에는 편집 정보가 함께 들어 있어, <b>📂 열기</b>로 그 그림을 불러오면 다시 고칠 수 있습니다.</p>
+    <div class="dlg-btns">
+      <button class="ib primary" id="exp-svg">SVG 저장</button>
+      <button class="ib primary" id="exp-png">PNG 저장</button>
+      <button class="ib" id="exp-copy">PNG 클립보드 복사</button>
+      <button class="ib close">닫기</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="dlg-start">
+  <div class="dlg start">
+    <div class="starthead">
+      <div><h3>어떤 그래프를 만들까요?</h3><p class="hint">가까운 모양을 고르면 축이 미리 맞춰진 상태로 시작합니다. 고른 뒤 무엇이든 바꿀 수 있어요.</p></div>
+      <button class="ib close" title="닫기">✕</button>
+    </div>
+    <div id="gallery"></div>
+  </div>
+</dialog>
+
+<dialog id="dlg-help">
+  <form method="dialog" class="dlg help">
+    <h3>출제용 그래프 그리기 — 사용법</h3>
+    <div class="help-cols">
+      <section>
+        <h4>세 단계면 끝</h4>
+        <ol>
+          <li><b>📄 새로 만들기</b> → 만들 그래프와 비슷한 모양 고르기 (과학·수학·사회)</li>
+          <li>왼쪽 도구로 그리기
+            <ul>
+              <li><b>꺾은선</b>: 꺾이는 점을 차례로 클릭 → 마지막 점 더블클릭</li>
+              <li><b>모양 골라 넣기</b>: 포물선·사인파 등을 넣고 파란 점을 끌어 조절</li>
+              <li><b>자료 그래프</b>: 막대·꺾은선·원그래프 — 오른쪽 표에 숫자 입력 (엑셀 표 붙여넣기 가능)</li>
+            </ul></li>
+          <li><b>📋 그림 복사</b> → 한글·워드에서 Ctrl+V &nbsp;(또는 <b>⬇ 그림 저장</b>)</li>
+          <li>나중에 고치려면 <b>💾 저장</b>(PNG) 또는 <b>⬇ 그림 저장</b>한 파일을 <b>📂 열기</b>로 불러오세요</li>
+        </ol>
+        <h4>고치기</h4>
+        <ul>
+          <li>그림 속 무엇이든 <b>클릭</b> → 오른쪽에 그 설정이 나옵니다. 바로 위에 뜨는 작은 막대로 실선/점선·굵기·삭제</li>
+          <li><b>축을 클릭</b>하면 축 이름·단위·범위를 고칠 수 있습니다</li>
+          <li><b>눈금을 몇 개만</b>: 축 설정 아래 <b>눈금 숫자 고르기</b>에서 숫자를 눌러 켜고 끕니다 (<b>비우기</b> → 원하는 숫자만 누르기). 칸에 <b>1, 3, 7</b> 처럼 바로 써도 되고, <b>3:t_0</b> 처럼 쓰면 숫자 대신 글자가 들어갑니다. 빨간 점(●)은 그래프의 주요 점입니다. 그림에서 <b>축을 더블클릭</b>해도 눈금을 넣고 뺄 수 있습니다</li>
+          <li><b>축 범위</b>: <b>범위</b> 칸에 <b>[-2, 3]</b> 처럼 한 번에 씁니다 (괄호 없이 -2, 3 도 됨)</li>
+          <li>잘못했으면 <b>↶ 되돌리기</b> (Ctrl+Z) — 몇 번이든 됩니다</li>
+          <li>자주 안 쓰는 설정은 오른쪽 아래 <b>자세히</b>를 열면 있습니다</li>
+          <li>점은 눈금에 자동으로 맞춰집니다. 위쪽 <b>📍 점 맞추기</b>에서 <b>끄기</b>를 누르면 마우스 위치 그대로 놓이고, ½칸·¼칸·⅒칸으로 더 촘촘하게 맞출 수도 있습니다 (Alt 를 누른 채 끌면 잠시 꺼짐). 방향키로 조금씩 옮길 수도 있습니다</li>
+        </ul>
+      </section>
+      <section>
+        <h4>글자 쓰는 법</h4>
+        <table class="syn">
+          <tr><td><code>v_0</code></td><td>v₀ (아래첨자)</td></tr>
+          <tr><td><code>m/s^2</code></td><td>m/s² (위첨자)</td></tr>
+          <tr><td><code>v_{max}</code></td><td>두 글자 이상은 { } 로</td></tr>
+          <tr><td><code>\theta \lambda \Delta</code></td><td>θ λ Δ (글자 칸 아래 기호 버튼으로도)</td></tr>
+          <tr><td><code>$v$ (m/s)</code></td><td>$ $ 안만 기울임 (변수)</td></tr>
+          <tr><td><code>\I \II \III</code></td><td>Ⅰ Ⅱ Ⅲ</td></tr>
+        </table>
+        <h4>함수식</h4>
+        <p><code>2x+1</code>, <code>x^2-4x+3</code>, <code>2sin(πx/3)</code>, <code>|x|</code>, <code>1/x</code>, <code>e^(-x)</code>, <code>√x</code>, <code>v = 3t^2</code></p>
+        <h4>단축키 (몰라도 됩니다)</h4>
+        <p>V 선택 · P 꺾은선 · C 곡선 · F 함수식 · . 점 · G 축까지 점선 · H 가로 점선 · J 세로 점선 · T 텍스트 입력 · R 색칠 · A 화살표 · D 간격 표시 · S 눈금 맞춤<br>
+        Ctrl+Z 되돌리기 · Ctrl+C/V 복사/붙여넣기 · Ctrl+D 복제 · Delete 삭제 · 방향키 조금씩 이동 · Ctrl+휠 확대</p>
+      </section>
+    </div>
+    <div class="dlg-btns"><span class="credit">출제용 그래프 그리기 · 모든 작업은 이 브라우저 안에서만 처리되며 서버로 전송되지 않습니다 · 제작 현석T · T.SideKick · MIT License</span><button class="ib close">닫기</button></div>
+  </form>
+</dialog>
+
+<script src="app.js"></script>
+</body>
+</html>

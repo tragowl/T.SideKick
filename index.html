@@ -1,0 +1,85 @@
+<!doctype html>
+<!--
+  T.SideKick — 선생님을 위한 출제·수업자료 도구
+  Copyright (c) 2026 현석T · sis_re@naver.com
+  SPDX-License-Identifier: MIT
+-->
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>T.SideKick · 선생님을 위한 출제·수업자료 도구</title>
+<meta name="description" content="시험 문제와 수업 자료에 들어갈 그래프·회로도·과학 그림·입체도형·수식을 만드는 교사용 웹 도구. 서버 전송 없이 내 컴퓨터에서만 작동합니다.">
+<meta name="author" content="현석T">
+<meta name="theme-color" content="#14233a">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/sidekick.css">
+<style>
+.intro{padding:34px 0 22px}
+.intro h1{font-size:clamp(22px,2.6vw,28px);letter-spacing:-.6px;line-height:1.35;margin:0 0 6px;color:var(--sk-navy)}
+.intro p{margin:0;color:var(--sk-muted);font-size:15px}
+
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.tool{--c:var(--sk-accent);position:relative;display:flex;flex-direction:column;background:#fff;border:1px solid var(--sk-line);border-radius:16px;padding:20px 20px 16px;text-decoration:none;transition:transform .18s,box-shadow .18s,border-color .18s}
+.tool:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--c) 45%,var(--sk-line));box-shadow:0 16px 34px -14px color-mix(in srgb,var(--c) 45%,transparent)}
+.tool:focus-visible{outline:3px solid var(--sk-accent);outline-offset:2px}
+.tool.graph{--c:var(--sk-c-graph)}.tool.circuit{--c:var(--sk-c-circuit)}.tool.science{--c:var(--sk-c-science)}.tool.solid{--c:var(--sk-c-solid)}.tool.equation{--c:var(--sk-c-equation)}
+.tool .top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:14px}
+.tile{width:64px;height:64px;border-radius:16px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 10%,#fff);border:1px solid color-mix(in srgb,var(--c) 24%,#fff)}
+.tile img{width:46px;height:46px;display:block}
+.new{font-size:11px;font-weight:800;letter-spacing:.5px;line-height:1.6;color:var(--sk-navy);background:#ffc531;padding:2px 8px;border-radius:6px}
+.tool h2{margin:0;font-size:18px;font-weight:800;letter-spacing:-.3px;line-height:1.35}
+.tool .en{margin:2px 0 8px;font-size:11.5px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--c)}
+.tool .desc{margin:0 0 16px;color:#5a6678;font-size:14px;line-height:1.6}
+.tool .go{margin-top:auto;padding-top:12px;border-top:1px solid #edf0f4;font-size:14px;font-weight:700;color:var(--sk-navy)}
+.tool .go b{display:inline-block;margin-left:4px;transition:transform .15s}
+.tool:hover .go b{transform:translateX(4px)}
+.tool.soon{pointer-events:none;opacity:.6}
+
+.local{display:flex;gap:16px;align-items:flex-start;margin:26px 0 40px;padding:20px 22px;background:#fff;border:1px solid var(--sk-line);border-radius:14px}
+.local .ic{flex:none;width:40px;height:40px;border-radius:11px;background:#e8f6f0;color:#0e7a5c;display:grid;place-items:center}
+.local .ic svg{width:20px;height:20px}
+.local h2{font-size:16.5px;margin:0 0 4px;letter-spacing:-.3px}
+.local p{margin:0;color:#4a5668;font-size:14.5px;line-height:1.7}
+
+@media (max-width:960px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.intro{padding-top:24px}}
+@media (max-width:620px){.grid{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.tool,.tool .go b{transition:none}.tool:hover,.tool:hover .go b{transform:none}}
+</style>
+</head>
+<body class="sk-page">
+
+<header class="sk-topbar">
+  <div class="sk-wrap">
+    <a class="sk-home" href="index.html"><img class="sk-logo" src="assets/favicon.svg" alt="">T.SideKick</a>
+  </div>
+</header>
+
+<main class="sk-wrap">
+  <div class="intro">
+    <h1>시험 문제와 수업 자료에 들어갈 그림, 여기서 만드세요</h1>
+    <p>그래프·회로도·과학 그림·입체도형·수식을 만들어 한글·워드·PPT에 바로 붙여 넣습니다. 설치·가입 없이 브라우저에서 바로 씁니다.</p>
+  </div>
+
+  <div class="grid" id="toolGrid"></div>
+
+  <section class="local" aria-labelledby="localTitle">
+    <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10.5" width="16" height="10.5" rx="2.2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg></div>
+    <div>
+      <h2 id="localTitle">서버 전송 없이, 내 컴퓨터에서만 작동합니다</h2>
+      <p>모든 도구는 페이지를 연 브라우저 안에서만 계산하고 그립니다. 만든 그림과 수식은 어떤 서버로도 보내지 않으며, 로그인·쿠키·방문 분석도 없습니다. 필요한 라이브러리와 글꼴도 모두 사이트 안에 들어 있어 한 번 열어 둔 도구는 인터넷이 끊겨도 쓸 수 있습니다. 출제 기간에도 안심하고 쓰세요.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="sk-footer">
+  <div class="sk-wrap">
+    <span><b>T.SideKick</b> · 만든 이 현석T · <a href="mailto:sis_re@naver.com">sis_re@naver.com</a></span>
+    <span>© <span id="yr">2026</span> 현석T · <a href="LICENSE" target="_blank" rel="noopener">MIT License</a></span>
+  </div>
+</footer>
+
+<script src="assets/apps.js"></script>
+<script>(function(){var a=window['SIDEKICK'];function b(c){return String(c)['replace'](/[&<>"]/g,function(d){return{'&':'&amp;','<':'&lt;','>':'&gt;','\x22':'&quot;'}[d];});}document['getElementById']('toolGrid')['innerHTML']=a['apps']['map'](function(c){var d=c['status']==='ready';return'<a\x20class=\x22tool\x20'+c['color']+(d?'':'\x20soon')+'\x22'+(d?'\x20href=\x22'+b(c['href'])+'\x22':'\x20aria-disabled=\x22true\x22')+'>'+'<div\x20class=\x22top\x22><div\x20class=\x22tile\x22><img\x20src=\x22'+b(c['icon'])+'\x22\x20alt=\x22\x22></div>'+(c['isNew']?'<span\x20class=\x22new\x22>NEW</span>':'')+'</div>'+'<h2>'+b(c['name'])+'</h2><div\x20class=\x22en\x22\x20lang=\x22en\x22>'+b(c['en'])+'</div>'+'<p\x20class=\x22desc\x22>'+b(c['desc'])+'</p>'+'<span\x20class=\x22go\x22>'+(d?'도구\x20열기\x20<b>→</b>':'준비\x20중')+'</span></a>';})['join'](''),document['getElementById']('yr')['textContent']=a['site']['year'];}());</script>
+</body>
+</html>

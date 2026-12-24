@@ -1,0 +1,39 @@
+/* 출제용 입체도형 그리기 — 공통 편집기 테마(style.css) 위에 덧붙이는 스타일 */
+.brand { min-width: 0; } .brand .bt span { font-size: 13.5px; font-weight: 700; color: var(--text); max-width: 220px; }
+#canvas-wrap { background: #fff; overflow: hidden; }
+#canvas { box-shadow: none; position: absolute; inset: 0; cursor: grab; }
+#canvas.draw { cursor: crosshair; }
+#canvas text { user-select: none; }
+#tool-hint { font-size: 12.5px; color: #3b4553; padding: 7px 12px; }
+#tool-hint .tn { color: var(--accent); margin-right: 4px; } #tool-hint .stp { background: var(--accent); color: #fff; border-radius: 9px; padding: 1px 7px; font-size: 11px; } #tool-hint .esc { color: var(--muted); margin-left: 10px; }
+#overlay { pointer-events: none; }
+#overlay .selline { fill: none; stroke: rgba(31,95,214,.2); stroke-linecap: round; } #overlay .selline.sub { stroke: rgba(224,138,0,.42); }
+#overlay .selfill, #overlay .hvface { fill: rgba(31,95,214,.13); } #overlay .hvface { fill: rgba(31,95,214,.22); }
+#overlay .selpt { fill: none; stroke: var(--accent); } #overlay .sellab { fill: none; stroke: rgba(138,92,214,.5); rx: 1px; }
+#overlay .hvline { fill: none; stroke: rgba(31,95,214,.45); stroke-linecap: round; } #overlay .hvpt { fill: #fff; stroke: #e08a00; } #overlay .hvpt.ex { stroke: var(--accent); }
+#overlay .pk { fill: var(--accent); } #overlay .rub { fill: none; stroke: var(--accent); stroke-dasharray: 3 2; }
+#overlay .hd { pointer-events: all; cursor: move; } #overlay .hd .hb { fill: var(--accent); stroke: #fff; stroke-width: 1.5; } #overlay .hd:hover .hb { fill: #0f3f9e; }
+#tip { position: absolute; display: none; pointer-events: none; background: #243042; color: #fff; font-size: 12px; padding: 3px 9px; border-radius: 6px; z-index: 30; white-space: nowrap; } #tip i { font-style: normal; color: #ffd27a; margin-left: 6px; }
+#viewbar { position: absolute; left: 10px; bottom: 10px; display: flex; align-items: center; gap: 6px; background: rgba(255,255,255,.95); border: 1px solid var(--line); border-radius: 9px; padding: 4px 6px; box-shadow: 0 2px 8px rgba(20,40,80,.1); z-index: 15; }
+#viewbar .ib { padding: 4px 8px; } #btn-best { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+.numbox { display: flex; flex: 1; min-width: 0; } .numbox .pin { border-radius: 0; text-align: center; } .stepb { border: 1px solid var(--line); background: #f5f7fa; width: 26px; padding: 0; } .stepb:first-child { border-radius: 5px 0 0 5px; border-right: 0; } .stepb:last-child { border-radius: 0 5px 5px 0; border-left: 0; } .stepb:hover { background: var(--accent-soft); color: var(--accent); }
+.slid { display: flex; flex: 1; align-items: center; gap: 6px; min-width: 0; } .slid input { flex: 1; min-width: 0; } .slid .sv { width: 42px; text-align: right; font-size: 12px; color: var(--muted); }
+.ratio { display: flex; align-items: center; gap: 6px; flex: 1; } .ratio .pin { text-align: center; width: 40px; }
+.fills { display: flex; gap: 3px; flex-wrap: wrap; } .fillb { border: 1px solid var(--line); background: #fff; border-radius: 5px; padding: 3px; line-height: 0; } .fillb.on { border-color: var(--accent); background: var(--accent-soft); box-shadow: 0 0 0 1px var(--accent); }
+.fsw { display: inline-block; width: 20px; height: 18px; border: 1px solid #555; background: #fff; } .fsw.none { background: linear-gradient(to top right, #fff 46%, #d33 46% 54%, #fff 54%); } .fsw.g1 { background: #ececec; } .fsw.g2 { background: #dadada; } .fsw.g3 { background: #bcbcbc; }
+.fsw.h1 { background: repeating-linear-gradient(-45deg, #fff 0 3px, #444 3px 4px); } .fsw.h2 { background: repeating-linear-gradient(45deg, #fff 0 3px, #444 3px 4px); } .fsw.h3 { background: repeating-linear-gradient(-45deg, transparent 0 3px, #444 3px 4px), repeating-linear-gradient(45deg, #fff 0 3px, #444 3px 4px); }
+.infobox { margin: 14px 0 6px; border: 1px solid #d9e4d8; background: #f6faf5; border-radius: 8px; padding: 7px 10px; } .infobox .ih { font-size: 12px; font-weight: 700; color: #2f6b3a; } .infobox small { font-weight: 400; color: var(--muted); margin-left: 4px; }
+.irow { display: flex; align-items: center; gap: 8px; font-size: 12px; min-height: 26px; } .irow span { width: 52px; color: #4a5462; } .irow i { font-style: normal; color: var(--muted); } .irow.warn i { color: var(--danger); font-weight: 700; } .irow svg { display: block; }
+.perr.big { background: #fff1f1; border: 1px solid #f0c0c0; border-radius: 7px; padding: 8px 10px; margin: 8px 0; font-size: 12.5px; }
+#gallery h4 small { font-weight: 400; color: var(--muted); margin-left: 6px; } .gcard { color: inherit; } .gthumb { padding: 4px; }
+.prow .plabel { flex-basis: 88px; } .prow.wide { flex-wrap: wrap; } .prow.wide .pmath { min-width: 150px; }
+.tgroup.shapes .tl { line-height: 1.1; } .seg .segb { padding: 4px 7px; }
+.dlg .hint b { color: var(--text); }
+.tgroup.shapes .tgrid { grid-template-columns: repeat(4, 1fr); } .tbtn.mini3 { letter-spacing: -0.5px; } .tbtn .tl { letter-spacing: -0.3px; }
+
+/* T.SideKick 상단 바 */
+.brand { min-width: 0; gap: 7px; }
+.brand .sk-home { margin-left: -4px; }
+.brand .bt b { font-size: 13.5px; white-space: nowrap; }
+.brand .bt span { font-size: 11.5px; font-weight: 400; color: var(--muted); max-width: 170px; }
+@media (max-width: 1760px) { .brand .sk-home .sk-home-txt { display: none; } .brand .sk-home { padding-right: 5px; } }
