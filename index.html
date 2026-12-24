@@ -16,8 +16,10 @@
 <link rel="stylesheet" href="assets/sidekick.css">
 <style>
 .intro{padding:34px 0 22px}
-.intro h1{font-size:clamp(22px,2.6vw,28px);letter-spacing:-.6px;line-height:1.35;margin:0 0 6px;color:var(--sk-navy)}
-.intro p{margin:0;color:var(--sk-muted);font-size:15px}
+.intro h1{font-size:clamp(22px,2.6vw,28px);letter-spacing:-.6px;line-height:1.35;margin:0 0 10px;color:var(--sk-navy)}
+.intro p{margin:0;color:#4a5668;font-size:15.5px;line-height:1.65}
+.intro p+p{margin-top:8px}
+.intro p b{color:var(--sk-navy)}
 
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .tool{--c:var(--sk-accent);position:relative;display:flex;flex-direction:column;background:#fff;border:1px solid var(--sk-line);border-radius:16px;padding:20px 20px 16px;text-decoration:none;transition:transform .18s,box-shadow .18s,border-color .18s}
@@ -58,7 +60,9 @@
 <main class="sk-wrap">
   <div class="intro">
     <h1>시험 문제와 수업 자료에 들어갈 그림, 여기서 만드세요</h1>
-    <p>그래프·회로도·과학 그림·입체도형·수식을 만들어 한글·워드·PPT에 바로 붙여 넣습니다. 설치·가입 없이 브라우저에서 바로 씁니다.</p>
+    <p>평가는 교사의 중요한 업무인데, 정작 평가 문항을 제대로 제작할 도구조차 없는 현실. 화가 납니다.<br><b>그래서 만들었습니다.</b></p>
+    <p>기존 문제지의 그림에 종속되어 숫자만 바꾸는 것도 싫고, 직접 만든 문항이라고 퀄리티가 떨어져 보이는 것도 싫었습니다.<br><b>내가 구상한 문항을, 내가 원하는 그림으로, 수능 문제지 못지않은 퀄리티로 만들 수는 없을까?</b></p>
+    <p>피할 수 없는 시험 문항 출제. 이제 T.SideKick과 함께하세요.<br>가입도, 설치도 필요 없습니다. 인터넷 연결 없이도 작동합니다.<br>T.SideKick에서 안심하고 만드세요!</p>
   </div>
 
   <div class="grid" id="toolGrid"></div>
