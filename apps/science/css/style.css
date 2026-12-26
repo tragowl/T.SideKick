@@ -118,7 +118,7 @@ dialog::backdrop { background: rgba(20, 28, 40, 0.35); }
 #snapbar b { font-size: 12px; color: var(--accent); margin-right: 4px; }
 #snapbar .ib { padding: 4px 7px; font-size: 12px; }
 .tabs, .gtabs { display: grid; grid-template-columns: 1fr 1fr 1.25fr; gap: 0; margin-bottom: 8px; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: #f3f5f8; }
-.areas { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 0 0 8px; }
+.areas { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; margin: 0 0 8px; }
 .areas button { border: 1px solid var(--line); background: #fff; border-radius: 7px; padding: 7px 0; font-size: 13.5px; font-weight: 700; color: var(--muted); cursor: pointer; }
 .areas .on { border-color: var(--accent); color: var(--accent); background: #eef4ff; }
 .tabs button, .gtabs button { border: 0; background: transparent; padding: 9px 0; font-size: 14px; font-weight: 700; color: var(--muted); cursor: pointer; }
