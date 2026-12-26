@@ -89,3 +89,6 @@
 .sk-chip{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;background:#fff;border:1px solid var(--sk-line);color:#435064;white-space:nowrap}
 .sk-chip.soon{background:#f1edfd;border-color:#dcd3fa;color:#5a40bf}
 .sk-chip.ready{background:#e8f6f0;border-color:#c5e7d8;color:#0e7a5c}
+
+/* 도구 화면 아래 줄의 저작권 표기 (모든 도구 공통, 줄이 좁아도 오른쪽 끝에 남는다) */
+#status::after{content:"© 2026 현석T · CC BY-NC 4.0";margin-left:auto;flex:none;position:sticky;right:0;padding-left:12px;background:#fff;white-space:nowrap}

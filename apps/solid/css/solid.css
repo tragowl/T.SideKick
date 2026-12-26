@@ -1,3 +1,4 @@
+/*! (c) 2026 현석T · T.SideKick · CC BY-NC 4.0 */
 /* 출제용 입체도형 그리기 — 공통 편집기 테마(style.css) 위에 덧붙이는 스타일 */
 .brand { min-width: 0; } .brand .bt span { font-size: 13.5px; font-weight: 700; color: var(--text); max-width: 220px; }
 #canvas-wrap { background: #fff; overflow: hidden; }
