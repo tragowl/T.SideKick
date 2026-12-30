@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<!--
+  회로도 시뮬레이터 — T.SideKick
+  Copyright (c) 2026 현석T
+  SPDX-License-Identifier: CC-BY-NC-4.0
+-->
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>회로도 시뮬레이터 · T.SideKick</title>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/sidekick.css">
+<link rel="stylesheet" href="css/style.css">
+
+<meta name="description" content="회로도를 그리면 바로 전류가 흐르는 회로 실험실입니다. 스위치를 눌러 여닫고 저항과 전압을 바꾸면 전류의 흐름, 전구의 밝기, 계기의 눈금이 함께 바뀝니다. 회로도 그리기에서 만든 파일도 그대로 열어 실험할 수 있습니다.">
+</head>
+<body>
+<div id="app">
+<header>
+  <a class="sk-home" href="../../index.html" title="T.SideKick 처음 화면으로"><img class="sk-logo" src="../../assets/favicon.svg" alt=""><span class="sk-home-txt">T.SideKick</span></a><span class="sk-div"></span>
+  <div class="brand"><span class="sk-mark sim"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2.500L5 13.500h6L10 21.500l8.500-11.500H12.300z"/></svg></span><div><b>회로도 시뮬레이터</b><small>T.SideKick</small></div></div>
+  <input id="title" value="회로도" title="파일 이름">
+  <div class="sep"></div>
+  <div class="dd">
+    <button class="tb" id="bFile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span class="lb">파일</span></button>
+    <div class="menu" id="mFile">
+      <button data-act="new">새 회로</button>
+      <button data-act="open">열기… <span style="color:#9aa2ad">(Ctrl+O)</span></button>
+      <button data-act="draw">회로도 그리기에서 그리던 회로 가져오기</button>
+      <button data-act="save">저장하기 (.json) <span style="color:#9aa2ad">(Ctrl+S)</span></button>
+      <div class="hint">회로도 그리기에서 저장한 파일(JSON·PNG·SVG)을 그대로 열 수 있습니다.</div>
+    </div>
+  </div>
+  <div class="dd">
+    <button class="tb" id="bEx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg><span class="lb">실험 예제</span></button>
+    <div class="menu wide" id="mEx"></div>
+  </div>
+  <div class="sep"></div>
+  <button class="tb" id="bUndo" title="실행 취소 (Ctrl+Z)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button>
+  <button class="tb" id="bRedo" title="다시 실행 (Ctrl+Y)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 14 5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/></svg></button>
+  <div class="spacer"></div>
+  <div class="dd"><button class="tb" id="bStyle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg><span class="lb">도면 스타일</span></button><div class="menu pane" id="mStyle">
+      <div id="setBody">
+        <div class="row"><label>선 굵기</label><input type="range" id="sSw" min="1" max="3" step="0.1"><span class="val" id="sSwV"></span></div>
+        <div class="row"><label>글꼴</label><div class="seg" id="sFont"><button data-v="serif">명조(Times)</button><button data-v="sans">고딕(Arial)</button></div></div>
+        <div class="row"><label>글자 크기</label><input type="range" id="sFs" min="10" max="26" step="1"><span class="val" id="sFsV"></span></div>
+        <label class="chk"><input type="checkbox" id="sDots">접속점(●) 자동 표시</label>
+        <label class="chk"><input type="checkbox" id="sThick">전지 (−)극판 굵게</label>
+        <label class="chk"><input type="checkbox" id="sDiode">다이오드 삼각형 채우기</label>
+        <label class="chk"><input type="checkbox" id="sAuto">소자 이름 자동 붙이기 (R₁, R₂ …)</label>
+        <div class="grp" style="margin-left:0">편집 화면</div>
+        <label class="chk"><input type="checkbox" id="vGrid" checked>격자 점 표시</label>
+        <div class="row"><label>스냅 간격</label><div class="seg" id="vSnap"><button data-v="20">1칸</button><button data-v="10">½칸</button></div></div>
+      </div>
+  </div></div>
+  <button class="tb" id="bHelp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 0 1 5 .5c0 1.7-2.5 2-2.5 4M12 17h.01"/></svg><span class="lb">사용법</span></button>
+  <button class="tb" id="bCopy" title="회로 그림을 복사해 한글·파워포인트에 붙여넣기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span class="lb">그림 복사</span></button>
+  <div class="dd"><button class="tb" id="bSaveImg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg><span class="lb">그림 저장</span></button><div class="menu pane" id="mImg">
+      <div class="row"><label>해상도</label><select id="exScale"><option value="2">2배 (192 dpi)</option><option value="3">3배 (288 dpi)</option><option value="4" selected>4배 (384 dpi)</option><option value="6">6배 (576 dpi)</option></select></div>
+      <div class="row"><label>배경</label><div class="seg" id="exBg"><button data-v="white" class="on">흰색</button><button data-v="none">투명</button></div></div>
+      <div class="row"><label>범위</label><div class="seg" id="exRange"><button data-v="all" class="on">전체</button><button data-v="sel">선택한 것</button></div></div>
+      <div class="row"><label>여백</label><input type="range" id="exMargin" min="0" max="40" step="2" value="10"><span class="val" id="exMarginV">10</span></div>
+      <label class="chk"><input type="checkbox" id="exVals" checked>소자 값과 측정값도 함께</label>
+      <div class="note" id="exInfo"></div>
+      <div class="btns"><button class="btn blue full" id="bPng2">PNG 저장</button><button class="btn full" id="bSvg2">SVG 저장</button><button class="btn full" id="bCopy2">복사</button></div>
+      <div class="note">내보낸 PNG·SVG에는 도면 데이터가 함께 저장되어, 나중에 [파일 → 열기]로 다시 편집할 수 있습니다.</div>
+  </div></div>
+</header>
+
+<main>
+  <aside id="left"></aside>
+  <div id="mid">
+    <div id="simbar">
+      <button class="run" id="bRun" title="실행·멈춤 (P)"></button>
+      <div class="dd"><button class="tb line" id="bReset" title="초기화 방법 고르기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 12a8 8 0 1 0 2.6-5.9"/><path d="M4 4v5h5"/></svg>초기화 ▾</button><div class="menu wide" id="mReset"><button data-r="time"><b>시간만 처음부터</b><small>축전기·코일을 비우고 0초부터 다시</small></button><button data-r="vals"><b>값과 스위치를 처음대로</b><small>그린 회로는 그대로 두고 바꾼 값만 되돌리기</small></button><button data-r="all"><b>모두 지우기</b><small>빈 화면에서 새로 그리기</small></button></div></div>
+      <label class="fld" title="시간 배속"><select id="sSpeed"><option value="10">10배 빠르게</option><option value="1" selected>실제 속도</option><option value="0.1">10배 느리게</option><option value="0.01">100배 느리게</option><option value="0.001">1000배 느리게</option></select></label>
+      <span id="clock">0.0 s</span>
+      <span id="note"></span>
+      <span class="spacer"></span>
+      <div class="seg" id="sFlow" title="움직이는 점이 나타내는 것"><button data-v="current">전류 방향</button><button data-v="electron">전자 이동</button><button data-v="off">끔</button></div>
+      <label class="fld" title="점의 이동 속도만 바뀝니다">속도 <input type="range" id="sRate" min="-1" max="1" step="0.05" value="0"></label>
+      <label class="chk in"><input type="checkbox" id="sPot">전위 색</label>
+      <label class="chk in"><input type="checkbox" id="sVals" checked>값 표시</label>
+    </div>
+    <section id="stage">
+      <canvas id="fxb"></canvas>
+    <svg id="svg" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <pattern id="gMinor" patternUnits="userSpaceOnUse" width="20" height="20" x="-10" y="-10"><circle id="gDot" cx="10" cy="10" r="0.8" fill="#aeb6c1"/></pattern>
+        <pattern id="gMajor" patternUnits="userSpaceOnUse" width="100" height="100" x="-50" y="-50"><circle id="gDot2" cx="50" cy="50" r="1.3" fill="#9aa3ae"/></pattern>
+      </defs>
+      <g id="world">
+        <rect id="gridR" fill="url(#gMinor)"/><rect id="gridR2" fill="url(#gMajor)"/>
+        <g id="layerEls"></g>
+        <g id="layerOv"></g>
+      </g>
+    </svg>
+    <div id="zoombox"><button id="zOut" title="축소">−</button><button id="zpct" title="화면 맞춤 (Home)">100%</button><button id="zIn" title="확대">+</button></div>
+      <canvas id="fx"></canvas>
+      <div id="alert"></div>
+      <div id="guide"><span></span><button title="닫기">×</button></div>
+      <div id="tip"></div>
+      <div id="drop">파일을 놓으면 회로를 불러옵니다 (.json / .png / .svg)</div>
+    </section>
+    <section id="drawer" class="shut">
+      <div class="dbar">
+        <button class="dt" data-d="scope">그래프</button><button class="dt" data-d="rec">측정 기록 <b id="recN"></b></button>
+        <span class="spacer"></span>
+        <span class="dopt" data-for="scope"><div class="seg" id="gMode"><button data-v="t">시간</button><button data-v="vi">전압–전류</button></div><span id="trList"></span><button class="btn" id="trAdd">+ 선택한 소자</button><button class="btn" id="gClr">지우기</button><label class="fld" id="scWl">폭 <select id="scW"><option>2</option><option selected>5</option><option>10</option><option>30</option></select>초</label></span>
+        <button class="btn blue" id="bRec" title="전류계·전압계의 지금 값을 표에 적기 (N)">지금 값 기록</button>
+        <button class="btn" id="dTog">접기</button>
+      </div>
+      <div class="dbody" data-b="scope"><canvas id="scope"></canvas></div>
+      <div class="dbody" data-b="rec"><div id="recT"></div><div id="recG"><div class="rg"><label>가로축 <select id="rgX"></select></label><label>세로축 <select id="rgY"></select></label><span id="rgK"></span></div><canvas id="rgC"></canvas></div></div>
+    </section>
+  </div>
+</main>
+<footer><span id="hint"></span><span id="coord"></span><span class="sk-local">로컬 처리 · 서버 전송 없음 · © 2026 현석T · CC BY-NC 4.0</span></footer>
+</div>
+
+<div id="pop"><button id="popX" title="닫기 (Esc)">×</button><div id="props"></div></div>
+<div id="modal"><div class="help" id="helpBox"></div></div>
+<div id="toast"></div>
+<input type="file" id="fileIn" accept=".json,.png,.svg,application/json,image/png,image/svg+xml" hidden>
+<svg id="measure" xmlns="http://www.w3.org/2000/svg"><g id="measG"></g></svg>
+
+<script src="app.js"></script>
+</body>
+</html>

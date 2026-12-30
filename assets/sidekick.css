@@ -24,6 +24,7 @@
   /* 앱별 상징색 */
   --sk-c-graph:#1f5fd6;
   --sk-c-circuit:#0e8a6c;
+  --sk-c-sim:#0b7f98;
   --sk-c-equation:#6a4fd0;
   --sk-c-science:#d9590f;
   --sk-c-solid:#c2307a;
@@ -41,6 +42,7 @@
 .sk-mark svg{width:17px;height:17px}
 .sk-mark.graph{background:var(--sk-c-graph)}
 .sk-mark.circuit{background:var(--sk-c-circuit)}
+.sk-mark.sim{background:var(--sk-c-sim)}
 .sk-mark.equation{background:var(--sk-c-equation)}
 .sk-mark.science{background:var(--sk-c-science)}
 .sk-mark.solid{background:var(--sk-c-solid)}
