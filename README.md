@@ -16,7 +16,7 @@
 | 도구 | 쓰임 | 주소 |
 |---|---|---|
 | 출제용 그래프 그리기 | 수학·과학·사회 시험 문제용 흑백 그래프 | [apps/graph](https://tragowl.github.io/T.SideKick/apps/graph/) |
-| 회로도 그리기 | 교과서·문제지 스타일 회로도 | [apps/circuit](https://tragowl.github.io/T.SideKick/apps/circuit/) |
+| 출제용 회로도 그리기 | 교과서·문제지 스타일 회로도 | [apps/circuit](https://tragowl.github.io/T.SideKick/apps/circuit/) |
 | 회로도 시뮬레이터 | 그린 회로에 전류를 흘려 보는 수업용 회로 실험 | [apps/circuit-sim](https://tragowl.github.io/T.SideKick/apps/circuit-sim/) |
 | 출제용 과학 그림 그리기 | 수능 문제지 양식의 물리(역학·광학·전자기)·화학·생명과학 그림 | [apps/science](https://tragowl.github.io/T.SideKick/apps/science/) |
 | 출제용 입체도형 그리기 | 숨은선이 저절로 점선이 되는 공간도형 그림 | [apps/solid](https://tragowl.github.io/T.SideKick/apps/solid/) |
