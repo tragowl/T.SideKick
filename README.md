@@ -8,7 +8,7 @@
 > 🔒 **100% 로컬 작동 · 서버 전송 없음** — 모든 계산·그리기·수식 조판은 사용자의 브라우저 안에서만 처리됩니다.
 > 자료를 받는 서버가 없고, 로그인·쿠키·방문 분석기·외부 CDN도 쓰지 않습니다 (라이브러리와 글꼴까지 사이트에 포함).
 
-- 만든 이: **현석T** · 연락처 **sis_re@naver.com**
+- 만든 이: **현석T**
 - 라이선스: **[CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/deed.ko)** (저작자표시-비영리)
 
 ## 들어 있는 도구
@@ -46,4 +46,4 @@
 
 ---
 
-© 2026 현석T · T.SideKick · CC BY-NC 4.0 · sis_re@naver.com
+© 2026 현석T · T.SideKick · CC BY-NC 4.0
